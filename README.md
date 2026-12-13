@@ -30,6 +30,11 @@ On the MV3 browser extension (Chrome/Edge), JS rules additionally need *Allow us
 | `shorts-redirect` | Opens `/shorts/<id>` in the regular player | yes | on |
 | `hide-shorts` | Hides Shorts shelves, items and the guide entry | no | on |
 | `hide-related-sidebar` | Hides the related videos column on watch pages | no | on |
+| `center-watch-layout` | Collapses the empty right column and centers the watch page, needs `hide-related-sidebar` | no | on |
+| `guide-hide-explore` | Hides the sidebar Explore section | no | on |
+| `guide-hide-more-from-youtube` | Hides the sidebar More from YouTube section | no | on |
+| `guide-hide-footer` | Hides the sidebar legal/copyright footer | no | on |
+| `guide-hide-you-extras` | Hides Your videos, Your clips, Your courses | no | on |
 | `hide-endscreen` | Hides end screen grid, up-next overlay, cards | no | on |
 | `hide-feed-mixes` | Hides auto-generated Mix playlists | no | on |
 | `hide-feed-shelves` | Removes every shelf from the subscriptions grid | no | off |
@@ -70,13 +75,15 @@ pages = ["/feed/subscriptions", "/@"]
 enabled = false
 ```
 
-Unknown feature IDs, unknown params and wrongly typed params fail the build.
+Unknown feature IDs, unknown params, wrongly typed params and enabled features whose `requires` are disabled all fail the build.
+
+With the sidebar features on, the left menu keeps Subscriptions, the You section (History, Playlists, Watch later, Liked videos, Downloads), your subscribed channels and Settings.
 
 ## Layout
 
 ```
 features/<id>/
-├── feature.toml   # name, description, trusted, default_enabled, [params]
+├── feature.toml   # name, description, trusted, default_enabled, requires, [params]
 ├── rules.txt      # AdGuard rules, {{param}} placeholders allowed
 └── script.js      # optional, compiled into one #%# rule, params via __CONFIG__
 config.toml        # what goes into the combined list, param overrides

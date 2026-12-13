@@ -1,0 +1,4 @@
+! "Your videos" links out to YouTube Studio
+www.youtube.com#?#ytd-guide-entry-renderer:has(> a[href*="studio.youtube.com"])
+www.youtube.com#?#ytd-guide-entry-renderer:has(> a[href^="/feed/clips"])
+www.youtube.com#?#ytd-guide-entry-renderer:has(> a[href^="/feed/courses"])

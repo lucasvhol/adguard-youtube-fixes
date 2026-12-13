@@ -1,0 +1,5 @@
+! The section is matched by links that only exist in Explore, so it works in any UI language
+www.youtube.com#?#ytd-guide-section-renderer:has(a[href="/gaming"])
+www.youtube.com#?#ytd-guide-section-renderer:has(a[href^="/feed/storefront"])
+www.youtube.com#?#ytd-guide-section-renderer:has(a[href="/podcasts"])
+www.youtube.com#?#ytd-guide-section-renderer:has(a[href="/playables"])

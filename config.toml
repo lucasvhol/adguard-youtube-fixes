@@ -23,6 +23,22 @@ enabled = true
 [features.hide-related-sidebar]
 enabled = true
 
+[features.center-watch-layout]
+# requires hide-related-sidebar
+enabled = true
+
+[features.guide-hide-explore]
+enabled = true
+
+[features.guide-hide-more-from-youtube]
+enabled = true
+
+[features.guide-hide-footer]
+enabled = true
+
+[features.guide-hide-you-extras]
+enabled = true
+
 [features.hide-endscreen]
 enabled = true
 

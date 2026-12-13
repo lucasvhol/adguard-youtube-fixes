@@ -1,0 +1,4 @@
+name = "Sidebar You section trimmed"
+description = "Keeps History, Playlists, Watch later, Liked videos and Downloads in the You section, hides creator and shopping extras (Your videos, Your clips, Your courses)."
+trusted = false
+default_enabled = true

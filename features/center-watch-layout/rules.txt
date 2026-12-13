@@ -1,0 +1,6 @@
+! Collapse #secondary only when nothing useful is in it.
+! Kept visible for an active playlist, live chat, or an expanded engagement panel (transcript, description, chapters).
+www.youtube.com#$?#ytd-watch-flexy #secondary:not(:has(ytd-playlist-panel-video-renderer)):not(:has(ytd-live-chat-frame)):not(:has(ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none !important; }
+! Center the remaining primary column (player, title, description, comments)
+www.youtube.com#$#ytd-watch-flexy[flexy] #columns { justify-content: center !important; }
+www.youtube.com#$#ytd-watch-flexy[flexy] #primary { margin-left: auto !important; margin-right: auto !important; }

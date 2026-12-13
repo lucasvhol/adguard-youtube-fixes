@@ -1,0 +1,6 @@
+name = "Center watch page"
+description = "Collapses the empty right column on the watch page and centers the player, title and comments. The column comes back when a playlist, live chat or side panel (transcript, description) is open."
+trusted = false
+default_enabled = true
+# Without the related column hidden, #secondary is never empty and would be collapsed with videos in it
+requires = ["hide-related-sidebar"]

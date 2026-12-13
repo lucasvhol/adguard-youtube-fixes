@@ -1,0 +1,4 @@
+name = "Sidebar without More from YouTube"
+description = "Hides the More from YouTube section of the left sidebar (Premium, Studio, Music, Kids)."
+trusted = false
+default_enabled = true
