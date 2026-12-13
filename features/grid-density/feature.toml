@@ -1,0 +1,7 @@
+name = "Grid density"
+description = "Sets how many videos appear per row in the home, subscriptions and channel grids."
+trusted = false
+default_enabled = true
+
+[params]
+items_per_row = 5

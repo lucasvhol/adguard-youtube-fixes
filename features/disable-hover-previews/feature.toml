@@ -1,0 +1,4 @@
+name = "Disable hover previews"
+description = "Stops thumbnails from auto-playing a preview when the mouse hovers over them."
+trusted = false
+default_enabled = true

@@ -1,0 +1,12 @@
+! Grid of videos shown when playback ends
+www.youtube.com##.ytp-endscreen-content
+www.youtube.com##.html5-endscreen
+! Autoplay "Up next" countdown overlay
+www.youtube.com##.ytp-autonav-endscreen-upnext-container
+www.youtube.com##.ytp-autonav-endscreen-countdown-overlay
+! Creator endscreen elements and info cards during playback
+www.youtube.com##.ytp-ce-element
+www.youtube.com##.ytp-cards-teaser
+www.youtube.com##.ytp-cards-button
+! "Includes paid promotion" overlay
+www.youtube.com##.ytp-paid-content-overlay

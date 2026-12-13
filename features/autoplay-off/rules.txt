@@ -1,0 +1,2 @@
+! The toggle state persists per account, so a single click per page load is enough
+www.youtube.com#%#//scriptlet('trusted-click-element', '.ytp-autonav-toggle-button[aria-checked="true"]', '', '3000')

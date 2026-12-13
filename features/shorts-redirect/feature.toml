@@ -1,0 +1,4 @@
+name = "Shorts in the normal player"
+description = "Rewrites /shorts/<id> to /watch?v=<id> so Shorts open in the regular player with seek bar and speed control."
+trusted = true
+default_enabled = true

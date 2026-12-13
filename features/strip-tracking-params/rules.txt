@@ -1,0 +1,5 @@
+! si is appended to every "Share" link and ties the link to your account
+||youtube.com^$removeparam=si
+||youtu.be^$removeparam=si
+! pp encodes how you reached the video (search, feed, etc.)
+||youtube.com^$removeparam=pp

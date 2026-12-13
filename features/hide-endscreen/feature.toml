@@ -1,0 +1,4 @@
+name = "Hide endscreen and cards"
+description = "Hides the end-of-video recommendation grid, autoplay up-next overlay, endscreen elements and info cards."
+trusted = false
+default_enabled = true

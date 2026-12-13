@@ -1,0 +1,5 @@
+! Inline player that takes over a thumbnail on hover
+www.youtube.com##ytd-video-preview
+! Animated (moving) thumbnails
+www.youtube.com##ytd-moving-thumbnail-renderer
+www.youtube.com##ytd-thumbnail #mouseover-overlay

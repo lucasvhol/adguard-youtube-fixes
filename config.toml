@@ -1,0 +1,62 @@
+# Controls what goes into dist/youtube-fixes.txt (the combined list).
+#
+# Every feature in features/ is included by default unless its feature.toml
+# says default_enabled = false. Override per feature here:
+#
+#   [features.<id>]
+#   enabled = true | false
+#   <param> = <value>        # any key from that feature's [params] table
+#
+# Per-feature lists in dist/features/ are always built with the defaults,
+# regardless of this file, so you can also subscribe to features one by one.
+
+[features.subscriptions-home]
+enabled = true
+target = "/feed/subscriptions"
+
+[features.shorts-redirect]
+enabled = true
+
+[features.hide-shorts]
+enabled = true
+
+[features.hide-related-sidebar]
+enabled = true
+
+[features.hide-endscreen]
+enabled = true
+
+[features.hide-feed-mixes]
+enabled = true
+
+[features.hide-feed-shelves]
+enabled = false
+
+[features.hide-watched]
+enabled = true
+threshold = 90
+pages = ["/feed/subscriptions"]
+
+[features.disable-hover-previews]
+enabled = true
+
+[features.lowercase-titles]
+enabled = true
+
+[features.grid-density]
+enabled = true
+items_per_row = 5
+
+[features.strip-tracking-params]
+enabled = true
+
+[features.autoplay-off]
+enabled = true
+
+[features.prune-related-responses]
+enabled = false
+
+[features.dearrow-titles]
+enabled = false
+min_votes = 0
+show_original_on_hover = true

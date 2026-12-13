@@ -1,0 +1,2 @@
+! Scoped to the subscriptions page so channel pages keep their shelves
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer

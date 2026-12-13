@@ -1,0 +1,3 @@
+! Hide the "Home" entry in the full and mini sidebar guide (href is not localized, unlike title)
+www.youtube.com#?#ytd-guide-entry-renderer:has(> a[href="/"])
+www.youtube.com#?#ytd-mini-guide-entry-renderer:has(> a[href="/"])

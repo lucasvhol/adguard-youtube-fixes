@@ -1,0 +1,2 @@
+! Feed, search and related titles (legacy and view-model lockups), plus the watch page title
+www.youtube.com#$##video-title, .yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, ytd-watch-metadata #title h1 { text-transform: lowercase !important; }

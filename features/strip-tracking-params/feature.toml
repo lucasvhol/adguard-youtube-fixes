@@ -1,0 +1,4 @@
+name = "Strip tracking params"
+description = "Removes share tracking (si) and search attribution (pp) parameters from YouTube URLs."
+trusted = false
+default_enabled = true

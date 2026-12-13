@@ -1,0 +1,14 @@
+! Shelves
+www.youtube.com##ytd-reel-shelf-renderer
+www.youtube.com#?#ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+www.youtube.com#?#grid-shelf-view-model:has(a[href^="/shorts/"])
+! Single items in grids, search and the related column
+www.youtube.com#?#ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com#?#ytd-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com#?#ytd-grid-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com#?#ytd-compact-video-renderer:has(a[href^="/shorts/"])
+! Sidebar guide entry (href variant plus English title fallback)
+www.youtube.com#?#ytd-guide-entry-renderer:has(a[href^="/shorts"])
+www.youtube.com#?#ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])
+www.youtube.com#?#ytd-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]

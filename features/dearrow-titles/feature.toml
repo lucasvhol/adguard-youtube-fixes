@@ -1,0 +1,12 @@
+name = "DeArrow titles (experimental)"
+description = "Replaces clickbait titles with crowd-sourced ones from the DeArrow API, using k-anonymous hash-prefix lookups."
+trusted = true
+# Off by default because it sends hashed video ID prefixes to a third party (sponsor.ajay.app)
+default_enabled = false
+
+[params]
+api = "https://sponsor.ajay.app"
+# Keep the original title in the hover tooltip
+show_original_on_hover = true
+# Minimum community votes for an unlocked title to be used
+min_votes = 0

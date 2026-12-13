@@ -1,0 +1,4 @@
+name = "Autoplay off"
+description = "Switches the player's autoplay toggle off if YouTube turned it back on."
+trusted = true
+default_enabled = true

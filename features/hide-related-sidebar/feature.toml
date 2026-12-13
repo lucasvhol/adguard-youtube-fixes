@@ -1,0 +1,4 @@
+name = "Hide related videos"
+description = "Hides the recommended videos column on the watch page. Playlist panel and live chat stay visible."
+trusted = false
+default_enabled = true

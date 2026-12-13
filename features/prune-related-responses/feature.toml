@@ -1,0 +1,4 @@
+name = "Prune related results (experimental)"
+description = "Strips related videos from the watch-next API response so they are never rendered. Only affects in-app navigation, not the first page load."
+trusted = false
+default_enabled = false

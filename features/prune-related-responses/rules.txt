@@ -1,0 +1,3 @@
+! The first watch page load embeds ytInitialData as an object literal, so json-prune cannot reach it.
+! Pair with hide-related-sidebar for full coverage. May interfere with playlist queue rendering.
+www.youtube.com#%#//scriptlet('json-prune-fetch-response', 'contents.twoColumnWatchNextResults.secondaryResults', '', 'url:youtubei/v1/next')

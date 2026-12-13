@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "features/**"
+      - "config.toml"
+      - "build.py"
+      - ".github/workflows/build.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build filter lists
+        run: python build.py
+
+      - name: Syntax-check compiled JS rules
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          grep -h '#%#' dist/features/*.txt | grep -v '#%#//scriptlet' \
+            | sed 's/^[^#]*#%#//' | nl -nln -w1 -s' ' \
+            | while read -r n code; do printf '%s\n' "$code" > "$tmp/$n.js"; node --check "$tmp/$n.js"; done
+
+      - name: Fail PRs with stale dist/
+        if: github.event_name == 'pull_request'
+        run: python build.py --check
+
+      - name: Commit dist/
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist
+            git commit -m "build: regenerate dist"
+            git push
+          fi

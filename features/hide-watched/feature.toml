@@ -1,0 +1,10 @@
+name = "Hide watched videos"
+description = "Hides videos whose watch progress is at or above a threshold, turning Subscriptions into an inbox."
+trusted = true
+default_enabled = true
+
+[params]
+# Percentage of the video watched (0-100). 0 hides anything you have started.
+threshold = 90
+# Path prefixes where hiding applies. Add "/@" to also hide on channel pages, "/results" for search.
+pages = ["/feed/subscriptions"]

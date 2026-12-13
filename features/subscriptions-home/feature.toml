@@ -1,0 +1,8 @@
+name = "Subscriptions as home"
+description = "Redirects the YouTube home page to your subscriptions feed and hides the Home entry in the sidebar."
+trusted = true
+default_enabled = true
+
+[params]
+# Any YouTube path works, e.g. "/feed/subscriptions", "/feed/playlists", "/feed/you"
+target = "/feed/subscriptions"

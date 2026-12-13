@@ -1,0 +1,1 @@
+www.youtube.com#$#ytd-rich-grid-renderer { --ytd-rich-grid-items-per-row: {{items_per_row}} !important; --ytd-rich-grid-posts-per-row: {{items_per_row}} !important; --ytd-rich-grid-slim-items-per-row: {{items_per_row}} !important; }

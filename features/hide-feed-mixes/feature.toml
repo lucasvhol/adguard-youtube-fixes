@@ -1,0 +1,4 @@
+name = "Hide mixes"
+description = "Hides auto-generated Mix playlists from feeds and the related column."
+trusted = false
+default_enabled = true

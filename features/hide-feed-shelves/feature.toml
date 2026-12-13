@@ -1,0 +1,4 @@
+name = "Hide feed shelves (aggressive)"
+description = "Removes every section shelf from the subscriptions grid, such as Most relevant, news and Shorts shelves."
+trusted = false
+default_enabled = false

@@ -1,0 +1,4 @@
+name = "Lowercase titles"
+description = "Renders video titles in lowercase to neutralize ALL-CAPS clickbait."
+trusted = false
+default_enabled = true

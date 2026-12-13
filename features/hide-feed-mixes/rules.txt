@@ -1,0 +1,5 @@
+! Mixes are radio playlists, identified by start_radio=1 in the link
+www.youtube.com#?#ytd-rich-item-renderer:has(a[href*="start_radio=1"])
+www.youtube.com#?#ytd-radio-renderer
+www.youtube.com#?#ytd-compact-radio-renderer
+www.youtube.com#?#yt-lockup-view-model:has(a[href*="start_radio=1"])

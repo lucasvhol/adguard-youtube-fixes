@@ -1,0 +1,4 @@
+name = "Hide Shorts"
+description = "Hides Shorts shelves, Shorts items in feeds and search, and the Shorts sidebar entry."
+trusted = false
+default_enabled = true

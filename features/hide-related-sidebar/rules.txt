@@ -1,0 +1,4 @@
+! Only #related, not all of #secondary, which also holds the playlist panel and live chat
+www.youtube.com##ytd-watch-flexy #secondary #related
+! Related items rendered below the player in narrow layouts
+www.youtube.com##ytd-watch-flexy #below #related
