@@ -1,5 +1,5 @@
 ! Title: YouTube Fixes / Preset / Full
-! Description: Every stable group. Features: subscriptions-home, guide-hide-home, shorts-redirect, hide-shorts, strip-tracking-params, hide-related-sidebar, center-watch-layout, hide-endscreen, autoplay-off, guide-hide-explore, guide-hide-more-from-youtube, guide-hide-you-extras, guide-hide-footer, hide-watched, hide-feed-mixes, grid-density, lowercase-titles, disable-hover-previews.
+! Description: Recommended. Every stable fix, nothing experimental. Features: subscriptions-home, guide-hide-home, shorts-redirect, hide-shorts, strip-tracking-params, hide-related-sidebar, center-watch-layout, hide-endscreen, autoplay-off, guide-hide-explore, guide-hide-more-from-youtube, guide-hide-you-extras, guide-hide-footer, hide-watched, hide-feed-mixes, grid-density, lowercase-titles, disable-hover-previews.
 ! Homepage: https://github.com/lucasvhol/adguard-youtube-fixes
 ! Expires: 1 day
 ! Build: ea0f639efe5a

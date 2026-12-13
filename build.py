@@ -18,6 +18,7 @@ Outputs (all built with default params, except the custom list)
 * ``dist/youtube-fixes.txt``  custom list from ``config.toml`` (optional ``base`` preset
                               plus per-feature overrides and params)
 * ``dist/INDEX.md``           table of every preset and group with its raw URL
+* ``README.md``               tables between ``<!-- generated:* -->`` markers are rewritten
 
 Usage
     python build.py            # build
@@ -36,6 +37,7 @@ import sys
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
@@ -44,6 +46,7 @@ CONFIG_FILE = ROOT / "config.toml"
 GROUPS_FILE = ROOT / "groups.toml"
 DIST_DIR = ROOT / "dist"
 COMBINED_NAME = "youtube-fixes.txt"
+README_FILE = ROOT / "README.md"
 
 HOMEPAGE = "https://github.com/lucasvhol/adguard-youtube-fixes"
 RAW_BASE = "https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main"
@@ -195,6 +198,7 @@ class Bundle:
     name: str
     description: str
     features: tuple[str, ...]
+    icon: str = ""
 
 
 def check_requires(members: list[str] | tuple[str, ...], features: dict[str, Feature], where: str) -> None:
@@ -225,7 +229,7 @@ def load_bundles(features: dict[str, Feature]) -> tuple[dict[str, Bundle], dict[
                 raise BuildError(f"{fid} is in both groups {owner[fid]!r} and {gid!r}")
             owner[fid] = gid
         check_requires(members, features, f"group {gid}")
-        groups[gid] = Bundle(gid, meta["name"], meta["description"], members)
+        groups[gid] = Bundle(gid, meta["name"], meta["description"], members, meta.get("icon", ""))
 
     orphans = sorted(features.keys() - owner.keys())
     if orphans:
@@ -249,7 +253,7 @@ def load_bundles(features: dict[str, Feature]) -> tuple[dict[str, Bundle], dict[
             if fid not in exclude and not (meta.get("exclude_trusted") and features[fid].trusted)
         ]
         check_requires(members, features, f"preset {pid}")
-        presets[pid] = Bundle(pid, meta["name"], meta["description"], tuple(members))
+        presets[pid] = Bundle(pid, meta["name"], meta["description"], tuple(members), meta.get("icon", ""))
     return groups, presets
 
 
@@ -334,6 +338,98 @@ def render_index(
     return "\n".join(out)
 
 
+# ----------------------------------------------------------------- README
+
+README_MARK = re.compile(
+    r"(<!-- generated:(?P<name>[a-z-]+):start -->\n).*?(\n<!-- generated:(?P=name):end -->)",
+    re.DOTALL,
+)
+
+
+def subscribe_link(path: Path, title: str) -> str:
+    """One-click ``abp:subscribe``-style link that AdGuard intercepts."""
+    return (
+        "https://subscribe.adblockplus.org/?location="
+        f"{quote(raw_url(path), safe='')}&title={quote(title, safe='')}"
+    )
+
+
+def _yes_no(flag: bool) -> str:
+    return "✅" if flag else "—"
+
+
+def readme_blocks(
+    features: dict[str, Feature],
+    groups: dict[str, Bundle],
+    presets: dict[str, Bundle],
+) -> dict[str, str]:
+    def trusted(ids: tuple[str, ...]) -> bool:
+        return any(features[f].trusted for f in ids)
+
+    rows = ["| | Preset | What you get | Fixes | Trusted | Install |", "|---|---|---|:---:|:---:|---|"]
+    for pid, b in presets.items():
+        link = subscribe_link(DIST_DIR / "presets" / f"{pid}.txt", f"{LIST_TITLE} ({b.name})")
+        rows.append(
+            f"| {b.icon} | **{b.name}** | {b.description} | {len(b.features)} "
+            f"| {_yes_no(trusted(b.features))} | [**Subscribe**]({link}) |"
+        )
+    preset_table = "\n".join(rows)
+
+    rows = ["| | Group | Fixes | Trusted | Install |", "|---|---|---|:---:|---|"]
+    for gid, b in groups.items():
+        link = subscribe_link(DIST_DIR / "groups" / f"{gid}.txt", f"{LIST_TITLE} ({b.name})")
+        members = "<br>".join(f"`{f}`" for f in b.features)
+        rows.append(f"| {b.icon} | **{b.name}**<br><sub>{b.description}</sub> | {members} "
+                    f"| {_yes_no(trusted(b.features))} | [Subscribe]({link}) |")
+    group_table = "\n".join(rows)
+
+    owner = {f: g for g in groups.values() for f in g.features}
+    rows = ["| | Fix | What it does | Trusted |", "|---|---|---|:---:|"]
+    for g in groups.values():
+        for fid in g.features:
+            f = features[fid]
+            extra = f"<br><sub>Needs `{'`, `'.join(f.requires)}`</sub>" if f.requires else ""
+            rows.append(f"| {g.icon} | **{f.name}**<br><sub>`{fid}`</sub> | {f.description}{extra} | {_yes_no(f.trusted)} |")
+    feature_table = "\n".join(rows)
+
+    rows = ["| | Fix | Trusted | Install |", "|---|---|:---:|---|"]
+    for fid, f in sorted(features.items(), key=lambda kv: (list(groups).index(owner[kv[0]].id), kv[0])):
+        link = subscribe_link(DIST_DIR / "features" / f"{fid}.txt", f"{LIST_TITLE} ({f.name})")
+        rows.append(f"| {owner[fid].icon} | `{fid}` | {_yes_no(f.trusted)} | [Subscribe]({link}) |")
+    single_table = "\n".join(rows)
+
+    params = ["| Fix | Param | Default |", "|---|---|---|"]
+    for fid, f in features.items():
+        for key, val in f.params.items():
+            params.append(f"| `{fid}` | `{key}` | `{json.dumps(val)}` |")
+
+    return {
+        "presets": preset_table,
+        "groups": group_table,
+        "features": feature_table,
+        "single": single_table,
+        "params": "\n".join(params),
+    }
+
+
+def render_readme(blocks: dict[str, str]) -> str:
+    text = README_FILE.read_text(encoding="utf-8")
+    found: set[str] = set()
+
+    def sub(match: re.Match[str]) -> str:
+        name = match.group("name")
+        if name not in blocks:
+            raise BuildError(f"README.md has unknown generated block {name!r}")
+        found.add(name)
+        return f"{match.group(1)}{blocks[name]}{match.group(3)}"
+
+    out = README_MARK.sub(sub, text)
+    missing = blocks.keys() - found
+    if missing:
+        raise BuildError(f"README.md is missing generated blocks {sorted(missing)}")
+    return out
+
+
 def build() -> dict[Path, str]:
     features = load_features()
     groups, presets = load_bundles(features)
@@ -362,6 +458,7 @@ def build() -> dict[Path, str]:
         features, LIST_TITLE, "Custom list built from config.toml.", enabled
     )
     outputs[DIST_DIR / "INDEX.md"] = render_index(features, groups, presets)
+    outputs[README_FILE] = render_readme(readme_blocks(features, groups, presets))
     return outputs
 
 
@@ -391,7 +488,7 @@ def main() -> int:
                 print(f"stale: {p}", file=sys.stderr)
             for p in orphans:
                 print(f"orphan: {p}", file=sys.stderr)
-            print("run `python build.py` and commit dist/", file=sys.stderr)
+            print("run `python build.py` and commit dist/ and README.md", file=sys.stderr)
             return 1
         print(f"dist/ up to date ({len(expected)} files)")
         return 0

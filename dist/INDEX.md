@@ -9,7 +9,7 @@ or use custom/individual lists. Mixing a preset with groups that overlap it runs
 |---|---|---|---|---|
 | `minimal` | Only removes the algorithmic home and Shorts, YouTube otherwise untouched. | yes | 5 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/minimal.txt |
 | `focus` | Subscriptions-first with a distraction-free watch page and a clean menu. | yes | 13 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/focus.txt |
-| `full` | Every stable group. | yes | 18 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/full.txt |
+| `full` | Recommended. Every stable fix, nothing experimental. | yes | 18 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/full.txt |
 | `full-no-js` | Every stable group minus features that need a trusted list. Install without the trusted flag. | no | 14 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/full-no-js.txt |
 | `everything` | Full plus experimental features, including DeArrow (third-party API). | yes | 21 | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/presets/everything.txt |
 

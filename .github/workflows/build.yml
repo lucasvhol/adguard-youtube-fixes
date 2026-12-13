@@ -8,6 +8,7 @@ on:
       - "config.toml"
       - "groups.toml"
       - "build.py"
+      - "README.md"
       - ".github/workflows/build.yml"
   pull_request:
   workflow_dispatch:
@@ -47,10 +48,10 @@ jobs:
       - name: Commit dist/
         if: github.event_name != 'pull_request'
         run: |
-          if [ -n "$(git status --porcelain dist)" ]; then
+          if [ -n "$(git status --porcelain dist README.md)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add dist
+            git add dist README.md
             git commit -m "build: regenerate dist"
             git push
           fi
