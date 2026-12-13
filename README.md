@@ -62,6 +62,8 @@ Every fix is a separate feature. Take a ready-made preset, stack themed groups, 
 | 🧪 | **Hide feed shelves (aggressive)**<br><sub>`hide-feed-shelves`</sub> | Removes every section shelf from the subscriptions grid, such as Most relevant, news and Shorts shelves. | — |
 | 🧪 | **Prune related results (experimental)**<br><sub>`prune-related-responses`</sub> | Strips related videos from the watch-next API response so they are never rendered. Only affects in-app navigation, not the first page load. | — |
 | 🧪 | **DeArrow titles (experimental)**<br><sub>`dearrow-titles`</sub> | Replaces clickbait titles with crowd-sourced ones from the DeArrow API, using k-anonymous hash-prefix lookups. | ✅ |
+| 🔤 | **Title case titles**<br><sub>`title-case-titles`</sub> | Capitalizes the first letter of each word in video titles. Alternative to lowercase titles. | ✅ |
+| 🔤 | **Sentence case titles**<br><sub>`sentence-case-titles`</sub> | Capitalizes only the first letter of each video title. Alternative to lowercase titles. | ✅ |
 <!-- generated:features:end -->
 
 ## Installation
@@ -116,6 +118,8 @@ There are four ways to subscribe. Pick **one**, because overlapping lists run th
 | 🎣 | **Anti-clickbait**<br><sub>Lowercase titles and no hover previews.</sub> | `lowercase-titles`<br>`disable-hover-previews` | — | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Fgroups%2Fanti-clickbait.txt&title=YouTube%20Fixes%20%28Anti-clickbait%29) |
 | 🔒 | **Privacy**<br><sub>Strips tracking params from YouTube URLs.</sub> | `strip-tracking-params` | — | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Fgroups%2Fprivacy.txt&title=YouTube%20Fixes%20%28Privacy%29) |
 | 🧪 | **Experimental**<br><sub>Opt-in extras with trade-offs, see README before enabling.</sub> | `hide-feed-shelves`<br>`prune-related-responses`<br>`dearrow-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Fgroups%2Fexperimental.txt&title=YouTube%20Fixes%20%28Experimental%29) |
+| 🔤 | **Title case**<br><sub>Alternative capitalization: Hey This Is My Video. Choose only one title style.</sub> | `title-case-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Fgroups%2Ftitle-case.txt&title=YouTube%20Fixes%20%28Title%20case%29) |
+| 🔤 | **Sentence case**<br><sub>Alternative capitalization: Hey this is my video. Choose only one title style.</sub> | `sentence-case-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Fgroups%2Fsentence-case.txt&title=YouTube%20Fixes%20%28Sentence%20case%29) |
 <!-- generated:groups:end -->
 
 </details>
@@ -153,6 +157,8 @@ Single lists use default settings. A fix that needs another one says so in its h
 | 🧪 | `dearrow-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Ffeatures%2Fdearrow-titles.txt&title=YouTube%20Fixes%20%28DeArrow%20titles%20%28experimental%29%29) |
 | 🧪 | `hide-feed-shelves` | — | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Ffeatures%2Fhide-feed-shelves.txt&title=YouTube%20Fixes%20%28Hide%20feed%20shelves%20%28aggressive%29%29) |
 | 🧪 | `prune-related-responses` | — | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Ffeatures%2Fprune-related-responses.txt&title=YouTube%20Fixes%20%28Prune%20related%20results%20%28experimental%29%29) |
+| 🔤 | `title-case-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Ffeatures%2Ftitle-case-titles.txt&title=YouTube%20Fixes%20%28Title%20case%20titles%29) |
+| 🔤 | `sentence-case-titles` | ✅ | [Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2Flucasvhol%2Fadguard-youtube-fixes%2Fmain%2Fdist%2Ffeatures%2Fsentence-case-titles.txt&title=YouTube%20Fixes%20%28Sentence%20case%20titles%29) |
 <!-- generated:single:end -->
 
 </details>

@@ -24,6 +24,8 @@ or use custom/individual lists. Mixing a preset with groups that overlap it runs
 | `anti-clickbait` | Lowercase titles and no hover previews. | no | `lowercase-titles`, `disable-hover-previews` | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/groups/anti-clickbait.txt |
 | `privacy` | Strips tracking params from YouTube URLs. | no | `strip-tracking-params` | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/groups/privacy.txt |
 | `experimental` | Opt-in extras with trade-offs, see README before enabling. | yes | `hide-feed-shelves`, `prune-related-responses`, `dearrow-titles` | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/groups/experimental.txt |
+| `title-case` | Alternative capitalization: Hey This Is My Video. Choose only one title style. | yes | `title-case-titles` | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/groups/title-case.txt |
+| `sentence-case` | Alternative capitalization: Hey this is my video. Choose only one title style. | yes | `sentence-case-titles` | https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/groups/sentence-case.txt |
 
 ## Custom
 
