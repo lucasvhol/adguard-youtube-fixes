@@ -1,78 +1,33 @@
-# Controls what goes into dist/youtube-fixes.txt (the combined list).
+# Builds dist/youtube-fixes.txt, your custom list.
 #
-# Every feature in features/ is included by default unless its feature.toml
-# says default_enabled = false. Override per feature here:
+# base       a preset from groups.toml to start from (minimal, focus, full,
+#            full-no-js, everything). Remove it to fall back to each feature's
+#            default_enabled.
 #
-#   [features.<id>]
-#   enabled = true | false
-#   <param> = <value>        # any key from that feature's [params] table
+# [features.<id>]
+# enabled =  true | false, overrides the base preset
+# <param> =  any key from that feature's [params] table
 #
-# Per-feature lists in dist/features/ are always built with the defaults,
-# regardless of this file, so you can also subscribe to features one by one.
+# Preset, group and per-feature lists in dist/ always use default params.
+# Only this custom list applies the params set here.
+
+base = "full"
 
 [features.subscriptions-home]
-enabled = true
 target = "/feed/subscriptions"
 
-[features.shorts-redirect]
-enabled = true
-
-[features.hide-shorts]
-enabled = true
-
-[features.hide-related-sidebar]
-enabled = true
-
-[features.center-watch-layout]
-# requires hide-related-sidebar
-enabled = true
-
-[features.guide-hide-explore]
-enabled = true
-
-[features.guide-hide-more-from-youtube]
-enabled = true
-
-[features.guide-hide-footer]
-enabled = true
-
-[features.guide-hide-you-extras]
-enabled = true
-
-[features.hide-endscreen]
-enabled = true
-
-[features.hide-feed-mixes]
-enabled = true
-
-[features.hide-feed-shelves]
-enabled = false
-
 [features.hide-watched]
-enabled = true
 threshold = 90
 pages = ["/feed/subscriptions"]
 
-[features.disable-hover-previews]
-enabled = true
-
-[features.lowercase-titles]
-enabled = true
-
 [features.grid-density]
-enabled = true
 items_per_row = 5
 
-[features.strip-tracking-params]
-enabled = true
-
-[features.autoplay-off]
-enabled = true
-
-[features.prune-related-responses]
-enabled = false
-
-[features.dearrow-titles]
-enabled = false
-min_votes = 0
-show_original_on_hover = true
+# Examples
+#
+# [features.lowercase-titles]
+# enabled = false
+#
+# [features.dearrow-titles]
+# enabled = true
+# min_votes = 1

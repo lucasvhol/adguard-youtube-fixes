@@ -1,5 +1,5 @@
 name = "Subscriptions as home"
-description = "Redirects the YouTube home page to your subscriptions feed and hides the Home entry in the sidebar."
+description = "Redirects the YouTube home page to your subscriptions feed, in place and on logo or menu clicks."
 trusted = true
 default_enabled = true
 

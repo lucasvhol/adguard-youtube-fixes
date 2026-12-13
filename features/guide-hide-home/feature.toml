@@ -1,0 +1,4 @@
+name = "Sidebar without Home"
+description = "Hides the Home entry in the full and mini sidebar. Works without JS, pair with subscriptions-home for the redirect."
+trusted = false
+default_enabled = true

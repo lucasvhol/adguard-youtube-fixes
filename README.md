@@ -4,21 +4,44 @@ AdGuard filters that turn YouTube into a calmer, subscriptions-first site. Every
 
 ## Subscribe
 
-Two ways to use it. Pick one, not both, or rules will be applied twice.
+Lists come in four granularities. Pick **one** approach, because overlapping lists run the same rules twice.
 
-**Combined list**, built from `config.toml`:
+| Approach | When | URL pattern |
+|---|---|---|
+| **Preset** | Pick a ready-made combination, subscribe to exactly one | `dist/presets/<preset>.txt` |
+| **Groups** | Stack themed blocks, groups never overlap so any combination is safe | `dist/groups/<group>.txt` |
+| **Custom** | Start from a preset in `config.toml`, toggle features, tune params | `dist/youtube-fixes.txt` |
+| **Single features** | Full manual control, built with default params | `dist/features/<feature>.txt` |
 
-```
-https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/youtube-fixes.txt
-```
+All URLs start with `https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/`. [`dist/INDEX.md`](dist/INDEX.md) lists every preset and group with its full URL.
 
-**Individual lists**, one per feature, built with default params:
+### Presets
 
-```
-https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main/dist/features/<feature-id>.txt
-```
+| Preset | Groups | Trusted |
+|---|---|---|
+| `minimal` | home, privacy | yes |
+| `focus` | minimal + watch-page, sidebar | yes |
+| `full` | focus + feed, anti-clickbait | yes |
+| `full-no-js` | full without trusted features (no redirects, hide-watched, autoplay-off) | no |
+| `everything` | full + experimental | yes |
 
-In AdGuard go to Settings → Filters → Custom → Add custom filter, paste the URL, and tick **Trusted** when the list contains JS (see the table). Rules that need trust are silently ignored otherwise.
+### Groups
+
+| Group | Features |
+|---|---|
+| `home` | `subscriptions-home`, `guide-hide-home`, `shorts-redirect`, `hide-shorts` |
+| `watch-page` | `hide-related-sidebar`, `center-watch-layout`, `hide-endscreen`, `autoplay-off` |
+| `feed` | `hide-watched`, `hide-feed-mixes`, `grid-density` |
+| `sidebar` | `guide-hide-explore`, `guide-hide-more-from-youtube`, `guide-hide-you-extras`, `guide-hide-footer` |
+| `anti-clickbait` | `lowercase-titles`, `disable-hover-previews` |
+| `privacy` | `strip-tracking-params` |
+| `experimental` | `hide-feed-shelves`, `prune-related-responses`, `dearrow-titles` |
+
+Groups and presets are defined in [`groups.toml`](groups.toml). Every feature belongs to exactly one group, and the build fails on orphans, duplicates or a preset that breaks a feature's `requires`.
+
+### Installing
+
+In AdGuard go to Settings → Filters → Custom → Add custom filter, paste the URL, and tick **Trusted** when the list contains JS (the header says so). Rules that need trust are silently ignored otherwise.
 
 On the MV3 browser extension (Chrome/Edge), JS rules additionally need *Allow user scripts* turned on in the browser's extension details page for AdGuard. The desktop apps for Windows, Mac and Android don't need this.
 
@@ -26,7 +49,8 @@ On the MV3 browser extension (Chrome/Edge), JS rules additionally need *Allow us
 
 | ID | What it does | Trusted | Default |
 |---|---|---|---|
-| `subscriptions-home` | Redirects `/` to the subscriptions feed, hides the Home guide entry | yes | on |
+| `subscriptions-home` | Redirects `/` to the subscriptions feed | yes | on |
+| `guide-hide-home` | Hides the Home entry in the sidebar | no | on |
 | `shorts-redirect` | Opens `/shorts/<id>` in the regular player | yes | on |
 | `hide-shorts` | Hides Shorts shelves, items and the guide entry | no | on |
 | `hide-related-sidebar` | Hides the related videos column on watch pages | no | on |
@@ -63,15 +87,17 @@ On the MV3 browser extension (Chrome/Edge), JS rules additionally need *Allow us
 
 ## Customizing
 
-Edit `config.toml` and push. The `build` workflow regenerates `dist/` and commits it.
+Edit `config.toml` and push. The `build` workflow regenerates `dist/` and commits it. `base` picks the starting preset, feature blocks override it.
 
 ```toml
+base = "focus"
+
 [features.hide-watched]
 enabled = true
 threshold = 50
 pages = ["/feed/subscriptions", "/@"]
 
-[features.lowercase-titles]
+[features.autoplay-off]
 enabled = false
 ```
 
@@ -86,7 +112,8 @@ features/<id>/
 ├── feature.toml   # name, description, trusted, default_enabled, requires, [params]
 ├── rules.txt      # AdGuard rules, {{param}} placeholders allowed
 └── script.js      # optional, compiled into one #%# rule, params via __CONFIG__
-config.toml        # what goes into the combined list, param overrides
+groups.toml        # groups (disjoint) and presets (combinations of groups)
+config.toml        # custom list, base preset plus overrides and params
 build.py           # compiles features/ into dist/
 dist/              # generated, do not edit by hand
 ```
@@ -95,8 +122,9 @@ dist/              # generated, do not edit by hand
 
 1. Create `features/<new-id>/feature.toml` with at least `name` and `description`.
 2. Add `rules.txt`, `script.js`, or both.
-3. Optionally add a `[features.<new-id>]` block to `config.toml`.
-4. Run `python build.py` (Python 3.11+, Node.js for `script.js` features).
+3. Add it to exactly one group in `groups.toml`.
+4. Optionally add a `[features.<new-id>]` block to `config.toml`.
+5. Run `python build.py` (Python 3.11+, Node.js for `script.js` features).
 
 Scripts are minified with esbuild into a single line. Read params from the `__CONFIG__` global, which esbuild replaces with the feature's params at build time. YouTube enforces Trusted Types, so build DOM with `textContent` / `createElement`, never `innerHTML`.
 

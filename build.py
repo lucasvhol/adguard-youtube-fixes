@@ -7,11 +7,17 @@ Each feature lives in ``features/<id>/`` and contains
 * ``rules.txt``     raw AdGuard rules, ``{{param}}`` placeholders allowed (optional)
 * ``script.js``     JS injected as a ``#%#`` rule, reads params from ``__CONFIG__`` (optional)
 
-Outputs
+``groups.toml`` assigns every feature to exactly one themed group and defines
+presets as combinations of groups.
 
-* ``dist/features/<id>.txt``  one standalone list per feature, built with default params
-* ``dist/youtube-fixes.txt``  combined list of features enabled in ``config.toml``,
-                              built with the params overridden there
+Outputs (all built with default params, except the custom list)
+
+* ``dist/features/<id>.txt``  one list per feature
+* ``dist/groups/<id>.txt``    one list per group, groups never overlap so they stack
+* ``dist/presets/<id>.txt``   one list per preset, pick only one
+* ``dist/youtube-fixes.txt``  custom list from ``config.toml`` (optional ``base`` preset
+                              plus per-feature overrides and params)
+* ``dist/INDEX.md``           table of every preset and group with its raw URL
 
 Usage
     python build.py            # build
@@ -35,10 +41,12 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 FEATURES_DIR = ROOT / "features"
 CONFIG_FILE = ROOT / "config.toml"
+GROUPS_FILE = ROOT / "groups.toml"
 DIST_DIR = ROOT / "dist"
 COMBINED_NAME = "youtube-fixes.txt"
 
 HOMEPAGE = "https://github.com/lucasvhol/adguard-youtube-fixes"
+RAW_BASE = "https://raw.githubusercontent.com/lucasvhol/adguard-youtube-fixes/main"
 LIST_TITLE = "YouTube Fixes"
 PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\}\}")
 ESBUILD_VERSION = "0.24.2"
@@ -179,31 +187,157 @@ def load_features() -> dict[str, Feature]:
     return features
 
 
-def load_config(features: dict[str, Feature]) -> dict[str, dict[str, Any]]:
-    """Return ``{feature_id: param_overrides}`` for enabled features, in config order."""
-    raw = tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8")).get("features", {})
+@dataclass(frozen=True, slots=True)
+class Bundle:
+    """A named set of features: a group (themed, disjoint) or a preset (set of groups)."""
+
+    id: str
+    name: str
+    description: str
+    features: tuple[str, ...]
+
+
+def check_requires(members: list[str] | tuple[str, ...], features: dict[str, Feature], where: str) -> None:
+    present = set(members)
+    for fid in members:
+        missing = [dep for dep in features[fid].requires if dep not in present]
+        if missing:
+            raise BuildError(f"{where}: {fid} requires {missing}")
+
+
+def _unique(items: list[str]) -> list[str]:
+    return list(dict.fromkeys(items))
+
+
+def load_bundles(features: dict[str, Feature]) -> tuple[dict[str, Bundle], dict[str, Bundle]]:
+    """Load ``groups.toml``. Every feature must belong to exactly one group."""
+    raw = tomllib.loads(GROUPS_FILE.read_text(encoding="utf-8"))
+
+    groups: dict[str, Bundle] = {}
+    owner: dict[str, str] = {}
+    for gid, meta in raw.get("groups", {}).items():
+        members = tuple(meta["features"])
+        unknown = [fid for fid in members if fid not in features]
+        if unknown:
+            raise BuildError(f"group {gid}: unknown features {unknown}")
+        for fid in members:
+            if fid in owner:
+                raise BuildError(f"{fid} is in both groups {owner[fid]!r} and {gid!r}")
+            owner[fid] = gid
+        check_requires(members, features, f"group {gid}")
+        groups[gid] = Bundle(gid, meta["name"], meta["description"], members)
+
+    orphans = sorted(features.keys() - owner.keys())
+    if orphans:
+        raise BuildError(f"features without a group in groups.toml: {orphans}")
+
+    presets: dict[str, Bundle] = {}
+    for pid, meta in raw.get("presets", {}).items():
+        group_ids = meta.get("groups", [])
+        unknown = [gid for gid in group_ids if gid not in groups]
+        if unknown:
+            raise BuildError(f"preset {pid}: unknown groups {unknown}")
+        extra = meta.get("features", [])
+        exclude = set(meta.get("exclude", []))
+        unknown = [fid for fid in [*extra, *exclude] if fid not in features]
+        if unknown:
+            raise BuildError(f"preset {pid}: unknown features {unknown}")
+
+        members = _unique([fid for gid in group_ids for fid in groups[gid].features] + extra)
+        members = [
+            fid for fid in members
+            if fid not in exclude and not (meta.get("exclude_trusted") and features[fid].trusted)
+        ]
+        check_requires(members, features, f"preset {pid}")
+        presets[pid] = Bundle(pid, meta["name"], meta["description"], tuple(members))
+    return groups, presets
+
+
+def load_config(features: dict[str, Feature], presets: dict[str, Bundle]) -> dict[str, dict[str, Any]]:
+    """Return ``{feature_id: param_overrides}`` for the custom list in ``config.toml``.
+
+    ``base = "<preset>"`` seeds the enabled set; without it each feature's
+    ``default_enabled`` applies. ``[features.<id>]`` blocks override either.
+    """
+    doc = tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+    raw = doc.get("features", {})
     unknown = raw.keys() - features.keys()
     if unknown:
         raise BuildError(f"config.toml references unknown features {sorted(unknown)}")
 
-    # Features listed in config.toml keep that order; unlisted ones follow alphabetically
-    order = [*raw, *(fid for fid in features if fid not in raw)]
+    base = doc.get("base")
+    if base is not None and base not in presets:
+        raise BuildError(f"config.toml base {base!r} is not a preset in groups.toml")
+    base_members = presets[base].features if base else ()
+
+    def default(fid: str) -> bool:
+        return fid in base_members if base else features[fid].default_enabled
+
+    order = _unique([*base_members, *raw, *features])
     enabled: dict[str, dict[str, Any]] = {}
     for fid in order:
         entry = dict(raw.get(fid, {}))
-        if entry.pop("enabled", features[fid].default_enabled):
+        if entry.pop("enabled", default(fid)):
             enabled[fid] = entry
 
-    for fid in enabled:
-        missing = [dep for dep in features[fid].requires if dep not in enabled]
-        if missing:
-            raise BuildError(f"{fid} requires {missing} to be enabled in config.toml")
+    check_requires(list(enabled), features, "config.toml")
     return enabled
+
+
+def render_bundle(
+    features: dict[str, Feature],
+    title: str,
+    description: str,
+    selection: dict[str, dict[str, Any]],
+) -> str:
+    body: list[str] = []
+    for fid, overrides in selection.items():
+        body.append(f"! ---- {fid}: {features[fid].name}")
+        body.extend(features[fid].render(overrides))
+    trusted = any(features[fid].trusted for fid in selection)
+    desc = f"{description} Features: {', '.join(selection) or 'none'}."
+    return "\n".join(header(title, desc, body, trusted) + body) + "\n"
+
+
+def raw_url(path: Path) -> str:
+    return f"{RAW_BASE}/{path.relative_to(ROOT).as_posix()}"
+
+
+def render_index(
+    features: dict[str, Feature],
+    groups: dict[str, Bundle],
+    presets: dict[str, Bundle],
+) -> str:
+    def trust(ids: tuple[str, ...]) -> str:
+        return "yes" if any(features[f].trusted for f in ids) else "no"
+
+    out = [
+        "# Subscription index",
+        "",
+        "Generated by build.py. Subscribe to ONE preset, or stack any number of groups,",
+        "or use custom/individual lists. Mixing a preset with groups that overlap it runs rules twice.",
+        "",
+        "## Presets",
+        "",
+        "| Preset | Description | Trusted | Features | URL |",
+        "|---|---|---|---|---|",
+    ]
+    for pid, b in presets.items():
+        url = raw_url(DIST_DIR / "presets" / f"{pid}.txt")
+        out.append(f"| `{pid}` | {b.description} | {trust(b.features)} | {len(b.features)} | {url} |")
+    out += ["", "## Groups", "", "| Group | Description | Trusted | Features | URL |", "|---|---|---|---|---|"]
+    for gid, b in groups.items():
+        url = raw_url(DIST_DIR / "groups" / f"{gid}.txt")
+        members = ", ".join(f"`{f}`" for f in b.features)
+        out.append(f"| `{gid}` | {b.description} | {trust(b.features)} | {members} | {url} |")
+    out += ["", "## Custom", "", f"Built from config.toml: {raw_url(DIST_DIR / COMBINED_NAME)}", ""]
+    return "\n".join(out)
 
 
 def build() -> dict[Path, str]:
     features = load_features()
-    enabled = load_config(features)
+    groups, presets = load_bundles(features)
+    enabled = load_config(features, presets)
     outputs: dict[Path, str] = {}
 
     for fid, feature in features.items():
@@ -217,19 +351,17 @@ def build() -> dict[Path, str]:
         )
         outputs[DIST_DIR / "features" / f"{fid}.txt"] = "\n".join(head + body) + "\n"
 
-    combined: list[str] = []
-    for fid, overrides in enabled.items():
-        feature = features[fid]
-        combined.append(f"! ---- {fid}: {feature.name}")
-        combined.extend(feature.render(overrides))
-    needs_trust = any(features[fid].trusted for fid in enabled)
-    head = header(
-        LIST_TITLE,
-        f"Combined list, features: {', '.join(enabled) or 'none'}",
-        combined,
-        needs_trust,
+    for kind, bundles in (("groups", groups), ("presets", presets)):
+        label = kind[:-1].capitalize()
+        for bid, b in bundles.items():
+            outputs[DIST_DIR / kind / f"{bid}.txt"] = render_bundle(
+                features, f"{LIST_TITLE} / {label} / {b.name}", b.description, {f: {} for f in b.features}
+            )
+
+    outputs[DIST_DIR / COMBINED_NAME] = render_bundle(
+        features, LIST_TITLE, "Custom list built from config.toml.", enabled
     )
-    outputs[DIST_DIR / COMBINED_NAME] = "\n".join(head + combined) + "\n"
+    outputs[DIST_DIR / "INDEX.md"] = render_index(features, groups, presets)
     return outputs
 
 
@@ -245,7 +377,7 @@ def main() -> int:
         return 1
 
     expected = set(outputs)
-    existing = set(DIST_DIR.rglob("*.txt")) if DIST_DIR.exists() else set()
+    existing = {p for p in DIST_DIR.rglob("*") if p.is_file()} if DIST_DIR.exists() else set()
 
     if args.check:
         stale = sorted(
