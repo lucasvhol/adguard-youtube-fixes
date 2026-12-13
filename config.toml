@@ -31,3 +31,10 @@ items_per_row = 5
 # [features.dearrow-titles]
 # enabled = true
 # min_votes = 1
+
+# Alternative title styles (choose only one):
+# [features.title-case-titles]
+# enabled = true
+# [features.sentence-case-titles]
+# enabled = true
+# Disable lowercase-titles in a custom build when choosing either alternative.

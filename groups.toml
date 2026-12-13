@@ -48,6 +48,19 @@ name = "Experimental"
 description = "Opt-in extras with trade-offs, see README before enabling."
 features = ["hide-feed-shelves", "prune-related-responses", "dearrow-titles"]
 
+# Optional, mutually exclusive title styles; not included in any preset.
+[groups.title-case]
+icon = "🔤"
+name = "Title case"
+description = "Alternative capitalization: Hey This Is My Video. Choose only one title style."
+features = ["title-case-titles"]
+
+[groups.sentence-case]
+icon = "🔤"
+name = "Sentence case"
+description = "Alternative capitalization: Hey this is my video. Choose only one title style."
+features = ["sentence-case-titles"]
+
 # --------------------------------------------------------------- presets
 
 [presets.minimal]

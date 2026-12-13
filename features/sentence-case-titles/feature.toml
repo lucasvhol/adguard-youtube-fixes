@@ -1,0 +1,4 @@
+name = "Sentence case titles"
+description = "Capitalizes only the first letter of each video title. Alternative to lowercase titles."
+trusted = true
+default_enabled = false

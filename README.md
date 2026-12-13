@@ -127,6 +127,8 @@ There are four ways to subscribe. Pick **one**, because overlapping lists run th
 
 Single lists use default settings. A fix that needs another one says so in its header, for example `center-watch-layout` needs `hide-related-sidebar`.
 
+**Title capitalization:** choose one style: `lowercase-titles` (hey this is my video, the existing preset default), `title-case-titles` (Hey This Is My Video), or `sentence-case-titles` (Hey this is my video). The two alternatives require a trusted filter and can be added to the Full preset; they cancel its lowercase CSS rule. Do not subscribe to both alternatives together. In custom builds, disable `lowercase-titles` and enable just one alternative. Avoid combining either with DeArrow if you want consistent capitalization.
+
 <!-- generated:single:start -->
 | | Fix | Trusted | Install |
 |---|---|:---:|---|

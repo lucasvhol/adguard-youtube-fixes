@@ -1,0 +1,2 @@
+! Cancel the lowercase rule when this alternative is installed alongside a preset.
+www.youtube.com#@$##video-title, .yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, ytd-watch-metadata #title h1 { text-transform: lowercase !important; }
