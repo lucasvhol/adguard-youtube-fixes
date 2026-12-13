@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -354,6 +355,11 @@ def subscribe_link(path: Path, title: str) -> str:
     )
 
 
+def _md(text: str) -> str:
+    """Escape text for a Markdown table cell (HTML tags and pipes)."""
+    return html.escape(text, quote=False).replace("|", "\\|")
+
+
 def _yes_no(flag: bool) -> str:
     return "✅" if flag else "—"
 
@@ -370,7 +376,7 @@ def readme_blocks(
     for pid, b in presets.items():
         link = subscribe_link(DIST_DIR / "presets" / f"{pid}.txt", f"{LIST_TITLE} ({b.name})")
         rows.append(
-            f"| {b.icon} | **{b.name}** | {b.description} | {len(b.features)} "
+            f"| {b.icon} | **{_md(b.name)}** | {_md(b.description)} | {len(b.features)} "
             f"| {_yes_no(trusted(b.features))} | [**Subscribe**]({link}) |"
         )
     preset_table = "\n".join(rows)
@@ -379,7 +385,7 @@ def readme_blocks(
     for gid, b in groups.items():
         link = subscribe_link(DIST_DIR / "groups" / f"{gid}.txt", f"{LIST_TITLE} ({b.name})")
         members = "<br>".join(f"`{f}`" for f in b.features)
-        rows.append(f"| {b.icon} | **{b.name}**<br><sub>{b.description}</sub> | {members} "
+        rows.append(f"| {b.icon} | **{_md(b.name)}**<br><sub>{_md(b.description)}</sub> | {members} "
                     f"| {_yes_no(trusted(b.features))} | [Subscribe]({link}) |")
     group_table = "\n".join(rows)
 
@@ -389,7 +395,7 @@ def readme_blocks(
         for fid in g.features:
             f = features[fid]
             extra = f"<br><sub>Needs `{'`, `'.join(f.requires)}`</sub>" if f.requires else ""
-            rows.append(f"| {g.icon} | **{f.name}**<br><sub>`{fid}`</sub> | {f.description}{extra} | {_yes_no(f.trusted)} |")
+            rows.append(f"| {g.icon} | **{_md(f.name)}**<br><sub>`{fid}`</sub> | {_md(f.description)}{extra} | {_yes_no(f.trusted)} |")
     feature_table = "\n".join(rows)
 
     rows = ["| | Fix | Trusted | Install |", "|---|---|:---:|---|"]

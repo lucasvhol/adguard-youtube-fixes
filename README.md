@@ -43,7 +43,7 @@ Every fix is a separate feature. Take a ready-made preset, stack themed groups, 
 |---|---|---|:---:|
 | 🏠 | **Subscriptions as home**<br><sub>`subscriptions-home`</sub> | Redirects the YouTube home page to your subscriptions feed, in place and on logo or menu clicks. | ✅ |
 | 🏠 | **Sidebar without Home**<br><sub>`guide-hide-home`</sub> | Hides the Home entry in the full and mini sidebar. Works without JS, pair with subscriptions-home for the redirect. | — |
-| 🏠 | **Shorts in the normal player**<br><sub>`shorts-redirect`</sub> | Rewrites /shorts/<id> to /watch?v=<id> so Shorts open in the regular player with seek bar and speed control. | ✅ |
+| 🏠 | **Shorts in the normal player**<br><sub>`shorts-redirect`</sub> | Rewrites /shorts/&lt;id&gt; to /watch?v=&lt;id&gt; so Shorts open in the regular player with seek bar and speed control. | ✅ |
 | 🏠 | **Hide Shorts**<br><sub>`hide-shorts`</sub> | Hides Shorts shelves, Shorts items in feeds and search, and the Shorts sidebar entry. | — |
 | 📺 | **Hide related videos**<br><sub>`hide-related-sidebar`</sub> | Hides the recommended videos column on the watch page. Playlist panel and live chat stay visible. | — |
 | 📺 | **Center watch page**<br><sub>`center-watch-layout`</sub> | Collapses the empty right column on the watch page and centers the player, title and comments. The column comes back when a playlist, live chat or side panel (transcript, description) is open.<br><sub>Needs `hide-related-sidebar`</sub> | — |
